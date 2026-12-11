@@ -234,37 +234,96 @@ label.own{flex-direction:row;align-items:center;justify-content:space-between}
 .head-actions{display:flex;align-items:center;gap:8px;flex:none}
 dialog input[type=color]{width:56px;height:40px;padding:3px;cursor:pointer}
 
-/* Anrufe */
-.icon-btn:disabled{opacity:.4;cursor:default}
-#callBar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:10px 16px;background:var(--accent-soft);border-bottom:1px solid var(--line)}
-#callBar .head-text{min-width:150px;display:flex;flex-direction:column}
-#callWho{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#callPanel{flex:none;display:flex;flex-direction:column;gap:8px;height:min(46vh,420px);min-height:210px;padding:8px 10px 10px;background:#0b1412;color:#e4f0ec}
-#callPanel.full{position:fixed;inset:0;height:auto;z-index:40;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(14px + env(safe-area-inset-bottom,0px))}
-#callTitle{font-size:12.5px;opacity:.8;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#tiles{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:8px}
-@media (orientation:portrait){#callPanel.full #tiles{grid-template-columns:repeat(var(--cols,1),minmax(0,1fr))}#callPanel.full #tiles:has(> :nth-child(2):last-child){grid-template-columns:1fr}}
-.tile{position:relative;overflow:hidden;border-radius:16px;background:#182623;min-height:0}
-.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
+
+/* ---------- Modi, Anruf, Personen ---------- */
+.icon-btn:disabled,.btn:disabled{opacity:.45;cursor:default}
+#modeTabs{display:flex;gap:4px;align-self:center;margin:10px 12px 2px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:99px;box-shadow:var(--shadow);flex:none}
+#modeTabs button{display:flex;align-items:center;gap:8px;border:0;background:none;border-radius:99px;padding:7px 18px;font-weight:650;color:var(--muted);cursor:pointer;white-space:nowrap}
+#modeTabs button[aria-selected=true]{background:var(--accent);color:var(--accent-ink)}
+#tabLive{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 30%,transparent)}
+#callBar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 14px 2px;padding:9px 10px 9px 16px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+#callBar .head-text{min-width:130px;display:flex;flex-direction:column}
+@media (max-width:520px){#callBar .head-text{flex-basis:100%}#callBar .btn{flex:1}}
+#barSub{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn.danger{color:var(--bad)}
+
+#callView{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;background:var(--bg) radial-gradient(color-mix(in srgb,var(--line) 70%,transparent) 1.1px,transparent 1.4px) 0 0/22px 22px}
+#callView.full{position:fixed;inset:0;z-index:40;padding-top:env(safe-area-inset-top,0px)}
+#callStart{flex:1;min-height:0;overflow-y:auto;display:flex;padding:20px}
+.card{margin:auto;width:min(420px,100%);background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:30px 22px 22px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.card h2{margin:12px 0 0;font-size:22px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.card p{margin:0 0 14px;color:var(--muted)}
+.bigav{width:88px;height:88px;flex:none;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:36px;font-weight:700}
+.bigav.ring{animation:ring 1.5s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}100%{box-shadow:0 0 0 22px transparent}}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.choices.three{grid-template-columns:repeat(3,1fr)}
+.choice{display:flex;flex-direction:column;align-items:center;gap:9px;padding:16px 6px 13px;border:1px solid var(--line);border-radius:20px;background:var(--surface2);cursor:pointer;font-weight:650;font-size:14px}
+.choice i{width:48px;height:48px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}
+.choice:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.choice:disabled{opacity:.45;cursor:default}
+
+#callLive{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 14px calc(14px + env(safe-area-inset-bottom,0px))}
+#callTitle{flex:none;font-size:13px;font-weight:650;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:3px 14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tiles{flex:1;min-height:0;width:100%;max-width:1100px;position:relative;display:grid;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:10px}
+.tile{position:relative;overflow:hidden;min-height:0;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);container-type:size}
+.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .tile.video video{opacity:1}
 .tile.self video{transform:scaleX(-1)}
-.tav{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:24px;font-weight:700}
-.tile.video .tav{display:none}
-.tname{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;font-weight:650;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:2px 8px}
-.tile.muted .tname::after{content:" · stumm";color:#ffb4ac}
-.tstate{position:absolute;left:0;right:0;top:8px;text-align:center;font-size:12px;color:#ffd98a;padding:0 6px}
-#callCtl{display:flex;justify-content:center;gap:12px}
-.cbtn{width:46px;height:46px;border-radius:50%;border:0;background:#26403a;color:#fff;display:grid;place-items:center;cursor:pointer;position:relative}
-.cbtn:hover{filter:brightness(1.2)}
-.cbtn.off{background:#fff;color:#13231f}
-.cbtn.off::after{content:"";position:absolute;width:30px;height:3px;border-radius:3px;background:var(--bad);transform:rotate(-45deg)}
-.cbtn.hang{background:var(--bad);width:64px;border-radius:23px}
+.tface{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(160deg,var(--accent-soft),var(--surface) 75%)}
+.tile.video .tface{display:none}
+.tav{width:min(96px,42cqmin);aspect-ratio:1;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:min(38px,18cqmin);font-weight:700;box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 16%,transparent)}
+.tstate{font-size:12.5px;color:var(--muted);text-align:center;padding:0 8px}
+.tname{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:3px 11px}
+.tname span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tname svg{display:none;width:14px;height:14px;flex:none;color:var(--bad)}
+.tile.muted .tname svg{display:block}
+/* zu zweit: Gegenüber groß, eigenes Bild klein in der Ecke */
+#tiles[data-n="2"]{display:block}
+#tiles[data-n="2"] .tile{position:absolute;inset:0}
+#tiles[data-n="2"] .tile.self{inset:auto 12px 12px auto;width:min(30%,220px);aspect-ratio:4/3;z-index:2;border-radius:18px;border:3px solid var(--surface)}
+#tiles[data-n="2"] .tile.self .tname{left:6px;bottom:6px;font-size:11px;padding:1px 8px}
+#tiles[data-n="2"] .tile.self .tstate{display:none}
+@media (orientation:portrait){
+  #tiles[data-n="2"] .tile.self{aspect-ratio:3/4;width:min(30%,150px)}
+}
+#tiles[data-n="3"] .tile:nth-child(3){grid-column:span 2}
+#callCtl{flex:none;display:flex;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:7px;box-shadow:var(--shadow)}
+.cbtn{width:48px;height:48px;border-radius:50%;border:0;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;cursor:pointer}
+.cbtn:hover{filter:brightness(1.07)}
+.cbtn.off{background:var(--ink);color:var(--surface)}
+.cbtn .no,.cbtn.off .yes{display:none}
+.cbtn.off .no{display:block}
+#btnCam{position:relative}
+#btnCam.off::after{content:"";position:absolute;width:28px;height:2.5px;border-radius:3px;background:currentColor;transform:rotate(45deg)}
+.cbtn.hang{background:var(--bad);color:#fff;width:68px;border-radius:99px}
 .cbtn.hang svg{transform:rotate(135deg)}
-#btnSound{align-self:center}
-#btnSound,#callBar .btn{color:var(--ink)}
-#callBar .btn.primary{color:var(--accent-ink)}
-.gcall{margin-left:auto;color:var(--ok);line-height:0}
-.gcall + .badge{margin-left:0}
+
+.nearby{display:flex;flex-direction:column;gap:8px;min-height:0}
+.nearby form{display:flex;flex-direction:column;gap:8px}
+.nstate{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.plist{display:flex;flex-direction:column;gap:4px;overflow-y:auto;min-height:0}
+.person{display:flex;align-items:center;gap:6px}
+.pwho{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:0;background:none;padding:6px 8px;border-radius:14px;cursor:pointer;text-align:left;font-weight:650}
+.pwho:hover{background:var(--surface2)}
+.pempty{font-size:12.5px;color:var(--muted);padding:4px 6px}
+#side .nearby{flex:0 1 auto;max-height:38%}
+#side #groupList{min-height:60px}
+.nearby.big{width:min(440px,100%);flex:none;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:18px;margin:0 0 14px;text-align:left;color:var(--ink)}
+.nearby.big h3{margin:0;font-size:16px}
+.nearby.big form{flex-direction:row}
+.nearby.big form input{flex:1;min-width:0}
+.nearby.big .plist{max-height:260px}
+#empty{display:flex;flex-direction:column;align-items:center;justify-content:safe center;overflow-y:auto}
+#empty>*{flex-shrink:0}
+#empty .hero{width:min(180px,50vw)}
+.brand{cursor:pointer;border:0;background:none;padding:0}
+#dlgPerson,#dlgReq,#dlgWait{text-align:center}
+#dlgPerson .stack,#dlgReq .stack,#dlgWait .stack{align-items:center}
+#dlgPerson h2,#dlgReq h2,#dlgWait h2{overflow-wrap:anywhere}
+.dlg-actions.center{justify-content:center}
+
 #btnLeave svg{display:none}
 @media (max-width:760px){
   #chatHead{padding:12px 10px;gap:8px}
@@ -273,7 +332,7 @@ dialog input[type=color]{width:56px;height:40px;padding:3px;cursor:pointer}
   #btnLeave span{display:none}
   #btnLeave svg{display:block}
 }
-@media (max-height:520px){#callPanel{height:60vh;min-height:170px}#callPanel.full{height:auto}.tav{width:40px;height:40px;font-size:18px}}
+@media (max-height:520px){#modeTabs{margin-top:4px}#callLive{gap:6px;padding-bottom:6px}#callTitle{display:none}.cbtn{width:40px;height:40px}}
 </style>
 </head>
 <body>
@@ -282,10 +341,16 @@ dialog input[type=color]{width:56px;height:40px;padding:3px;cursor:pointer}
   <section id="main">
     <aside id="side">
       <div class="side-head">
-        <div class="brand"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><strong>LAN-Chat</strong></div>
+        <button class="brand" id="brand" type="button" title="Startseite"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><strong>LAN-Chat</strong></button>
         <div class="head-btns"><button class="icon-btn" id="btnColor" type="button" aria-label="Akzentfarbe ändern" title="Akzentfarbe ändern"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .4-2.1 1.5-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="7" r="1" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/></svg></button><button class="btn small" id="btnHelp" type="button">Hilfe</button></div>
       </div>
-      <div class="tiny pad">Deine Gruppen</div>
+      <div class="tiny pad">Online in deinem Netz</div>
+      <div class="nearby">
+        <form><input maxlength="24" placeholder="Dein Name" aria-label="Dein Name" autocomplete="nickname"><button class="btn" type="submit">Sichtbar werden</button></form>
+        <div class="nstate" hidden></div>
+        <div class="plist"></div>
+      </div>
+      <div class="tiny pad">Deine Chats</div>
       <nav id="groupList"></nav>
       <button class="btn" id="btnAdd" type="button">Gruppe erstellen oder beitreten</button>
       <div class="side-foot">Nachrichten und Dateien sind Ende-zu-Ende verschlüsselt (AES-256), Anrufe laufen verschlüsselt direkt zwischen den Geräten.</div>
@@ -299,28 +364,44 @@ dialog input[type=color]{width:56px;height:40px;padding:3px;cursor:pointer}
         </button>
         <div class="head-text"><div id="gTitle">LAN-Chat</div><div id="gSub"></div></div>
         <div class="head-actions">
-          <button class="icon-btn" id="btnCallAudio" type="button" aria-label="Sprachanruf" title="Sprachanruf" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></button>
-          <button class="icon-btn" id="btnCallVideo" type="button" aria-label="Videoanruf" title="Videoanruf" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></button>
           <button class="icon-btn" id="btnInvite" type="button" aria-label="QR-Code zum Beitreten anzeigen" title="QR-Code zum Beitreten" hidden>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4"/></svg>
           </button>
           <button class="btn small" id="btnLeave" type="button" aria-label="Gruppe verlassen" title="Gruppe verlassen" hidden><span>Gruppe verlassen</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
         </div>
       </header>
+      <div id="modeTabs" role="tablist" hidden>
+        <button type="button" role="tab" id="tabChat"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Chat</button>
+        <button type="button" role="tab" id="tabCall"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>Video &amp; Audio<span id="tabLive" hidden></span></button>
+      </div>
       <div id="callBar" hidden>
-        <div class="head-text"><strong>Anruf läuft</strong><span id="callWho"></span></div>
+        <div class="head-text"><strong id="barTitle"></strong><span id="barSub"></span></div>
+        <button class="btn small danger" id="barDecline" type="button">Ablehnen</button>
         <button class="btn small" id="joinAudio" type="button">Nur Ton</button>
         <button class="btn small primary" id="joinVideo" type="button">Mit Video</button>
+        <button class="btn small danger" id="barHang" type="button">Auflegen</button>
+        <button class="btn small primary" id="barBack" type="button">Zum Anruf</button>
       </div>
-      <div id="callPanel" hidden>
-        <div id="callTitle"></div>
-        <div id="tiles"></div>
-        <button class="btn small" id="btnSound" type="button" hidden>Ton aktivieren</button>
-        <div id="callCtl">
-          <button class="cbtn" id="btnMic" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg></button>
-          <button class="cbtn" id="btnCam" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></button>
-          <button class="cbtn hang" id="btnHang" type="button" aria-label="Auflegen" title="Auflegen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></button>
-          <button class="cbtn" id="btnFull" type="button" aria-label="Vollbild an oder aus" title="Vollbild an oder aus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg></button>
+      <div id="callView" hidden>
+        <div id="callStart">
+          <div class="card">
+            <span class="bigav" id="startAv"></span>
+            <h2 id="startTitle"></h2>
+            <p id="startText"></p>
+            <div class="choices"><button class="choice" id="btnCallAudio" type="button"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></i>Sprachanruf</button><button class="choice" id="btnCallVideo" type="button"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></i>Videoanruf</button></div>
+            <button class="btn small danger" id="startDecline" type="button" style="margin-top:12px">Ablehnen</button>
+          </div>
+        </div>
+        <div id="callLive" hidden>
+          <div id="callTitle"></div>
+          <div id="tiles"></div>
+          <button class="btn small" id="btnSound" type="button" hidden>Ton aktivieren</button>
+          <div id="callCtl">
+            <button class="cbtn" id="btnMic" type="button"><span class="yes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg></span><span class="no"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18M9 9v2a3 3 0 0 0 4.9 2.3M15 9V5a3 3 0 0 0-5.9-.7M19 10v1a7 7 0 0 1-.8 3.2M5 10v1a7 7 0 0 0 11 5.7M12 18v4"/></svg></span></button>
+            <button class="cbtn" id="btnCam" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></button>
+            <button class="cbtn" id="btnFull" type="button" aria-label="Vollbild an oder aus" title="Vollbild an oder aus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg></button>
+            <button class="cbtn hang" id="btnHang" type="button" aria-label="Auflegen" title="Auflegen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></button>
+          </div>
         </div>
       </div>
       <div id="msgsWrap">
@@ -336,15 +417,15 @@ dialog input[type=color]{width:56px;height:40px;padding:3px;cursor:pointer}
             <path class="hi" transform="translate(108 54)" d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>
           </svg>
           <h1>Chatten im eigenen Netz</h1>
-          <p class="lead">Direkt von Gerät zu Gerät, ohne Server und ohne Konto.</p>
-          <ul class="feat">
-            <li>Nachrichten und Dateien sind verschlüsselt</li>
-            <li>Dateien bis 50 MB senden</li>
-            <li>Sprach- und Videoanrufe in der Gruppe</li>
-            <li>Nur Name, Gruppe und Passwort nötig</li>
-          </ul>
+          <p class="lead">Direkt von Gerät zu Gerät: schreiben, telefonieren, Video.</p>
+          <div class="nearby big">
+            <h3>Wer ist online?</h3>
+            <form><input maxlength="24" placeholder="Dein Name" aria-label="Dein Name" autocomplete="nickname"><button class="btn primary" type="submit">Sichtbar werden</button></form>
+            <div class="nstate" hidden></div>
+            <div class="plist"></div>
+          </div>
           <div class="cta">
-            <button class="btn primary" id="btnAdd2" type="button">Gruppe erstellen oder beitreten</button>
+            <button class="btn" id="btnAdd2" type="button">Gruppe erstellen oder beitreten</button>
             <button class="btn" id="btnHelp2" type="button">Wann funktioniert es nicht?</button>
           </div>
         </div>
@@ -399,6 +480,31 @@ dialog input[type=color]{width:56px;height:40px;padding:3px;cursor:pointer}
     </div>
   </form>
 </dialog>
+
+<dialog id="dlgPerson">
+  <div class="stack">
+    <span class="bigav" id="pAv"></span>
+    <h2 id="pName"></h2>
+    <div class="choices three"><button class="choice" id="p_chat" type="button"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></i>Nur Chat</button><button class="choice" id="p_audio" type="button"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></i>Sprache</button><button class="choice" id="p_video" type="button"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></i>Video</button></div>
+    <button class="btn" id="pCancel" type="button">Abbrechen</button>
+  </div>
+</dialog>
+<dialog id="dlgWait">
+  <div class="stack">
+    <span class="bigav ring"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>
+    <h2 id="waitName"></h2>
+    <button class="btn" id="waitCancel" type="button">Abbrechen</button>
+  </div>
+</dialog>
+<dialog id="dlgReq">
+  <div class="stack">
+    <span class="bigav ring" id="rAv"></span>
+    <h2 id="rName"></h2>
+    <p id="rText" style="margin:-10px 0 0;color:var(--muted)"></p>
+    <div class="dlg-actions center"><button class="btn danger" id="rNo" type="button">Ablehnen</button><button class="btn primary" id="rYes" type="button">Annehmen</button></div>
+  </div>
+</dialog>
+<div hidden><span id="icoChat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span id="icoPhone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span id="icoCam"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></span><span id="icoMicOff"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18M9 9v2a3 3 0 0 0 4.9 2.3M15 9V5a3 3 0 0 0-5.9-.7M19 10v1a7 7 0 0 1-.8 3.2M5 10v1a7 7 0 0 0 11 5.7M12 18v4"/></svg></span></div>
 
 <dialog id="dlgScan">
   <div class="stack">
@@ -455,6 +561,7 @@ dialog input[type=color]{width:56px;height:40px;padding:3px;cursor:pointer}
   <ul>
     <li>Mindestens ein Gerät muss die Gruppe geöffnet lassen. Wer zuerst da ist, vermittelt, und verlässt er die Gruppe, übernimmt ein anderes Gerät.</li>
     <li>Anrufe: bis zu 6 Personen. Mikrofon und Kamera müssen erlaubt sein. Gegen Rückkopplung hilft ein Kopfhörer, wenn mehrere Geräte im selben Raum sind.</li>
+    <li>„Wer ist online?“ zeigt alle, die im selben Netz sichtbar sind (gleiche öffentliche IP-Adresse). Im Schul- oder Firmennetz können das viele sein. Ohne deine Zustimmung verbindet sich niemand.</li>
     <li>Der Chatverlauf wird nicht gespeichert, wer neu beitritt, sieht ihn nicht.</li>
     <li>Wenn es nicht klappt: Alle ins selbe WLAN gehen oder den Hotspot eines Handys nutzen, dann ist es dasselbe Netz.</li>
   </ul>
@@ -537,7 +644,7 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify({ lastUser: App
 /* ---------- Gruppe: Verbindung (Stern-Topologie, Host wird automatisch gewählt) ---------- */
 class Group {
   constructor(user, name, pw) {
-    this.user = user; this.name = name; this.pw = pw;
+    this.user = user; this.name = name; this.pw = pw; this.mk = norm(name); this.view = 'chat';
     this.uid = rid(); this.msgs = new Map(); this.compose = null;
     this.failedTries = 0; this.hintShown = false;
     this.status = 'connecting'; this.role = null; this.everOnline = false;
@@ -702,7 +809,7 @@ class Group {
   denied() {
     toast('Falsches Passwort für „' + this.name + '“.');
     const wasActive = App.active === this;
-    this.close(); App.groups.delete(norm(this.name)); save();
+    this.close(); App.groups.delete(this.mk); save();
     if (wasActive) activate(App.groups.values().next().value || null); else renderGroups();
   }
 
@@ -945,12 +1052,12 @@ function renderGroups() {
     const b = el('button', 'gi' + (App.active === g ? ' active' : '')); b.type = 'button';
     const av = el('span', 'av', (g.name.trim()[0] || '?').toUpperCase()); av.append(el('span', 'dot ' + g.status));
     b.append(av, el('span', 'gname', g.name));
-    if (g.callers.size || inCall(g)) { const c = el('span', 'gcall'); c.title = 'Anruf läuft'; c.innerHTML = $('#btnCallAudio').innerHTML; b.append(c); }
+    if (g.callers.size || inCall(g)) { const c = el('span', 'gcall'); c.title = 'Anruf läuft'; c.innerHTML = $('#icoPhone').innerHTML; b.append(c); }
     if (g.unread) b.append(el('span', 'badge', String(g.unread)));
     b.onclick = () => activate(g);
     nav.append(b);
   }
-  if (!App.groups.size) nav.append(el('div', 'tiny pad', 'Noch keine Gruppen.'));
+  if (!App.groups.size) nav.append(el('div', 'tiny pad', 'Noch keine Chats.'));
 }
 function updateHeader() {
   const g = App.active;
@@ -963,10 +1070,13 @@ function activate(g) {
   App.active = g;
   for (const x of App.groups.values()) x.el.hidden = x !== g;
   if (g) { g.unread = 0; g.el.scrollTop = g.el.scrollHeight; }
-  $('#empty').hidden = !!g; $('#composer').hidden = !g; $('#btnLeave').hidden = !g; $('#btnInvite').hidden = !g;
+  $('#empty').hidden = !!g; $('#btnLeave').hidden = !g; $('#btnInvite').hidden = !g || !!g.direct;
+  $('#callView').classList.remove('full');
+  if (g) { const t = g.direct ? 'Chat beenden' : 'Gruppe verlassen'; $('#btnLeave span').textContent = t; $('#btnLeave').title = t; $('#btnLeave').setAttribute('aria-label', t); }
+  else for (const i of document.querySelectorAll('.nearby input')) i.value = i.value || App.lastUser;
   updateHeader(); renderGroups(); renderCompose(); renderCall();
   document.body.classList.remove('drawer');
-  if (g && matchMedia('(min-width:761px)').matches) $('#msgIn').focus();
+  if (g && g.view !== 'call' && matchMedia('(min-width:761px)').matches) $('#msgIn').focus();
 }
 async function addGroup(user, name, pw) {
   const k = norm(name);
@@ -1043,9 +1153,11 @@ $('#dlgForm').onsubmit = async e => {
 };
 $('#btnLeave').onclick = async () => {
   const g = App.active;
-  if (!g || !confirm('Gruppe „' + g.name + '“ verlassen?')) return;
-  if (inCall(g)) { await leaveCall(); await sleep(150); }   // Abmeldung noch rausschicken
-  g.close(); App.groups.delete(norm(g.name)); save();
+  if (!g || !confirm(g.direct ? 'Direktchat mit ' + g.name + ' beenden? Der Verlauf geht verloren.' : 'Gruppe „' + g.name + '“ verlassen?')) return;
+  if (inCall(g)) await leaveCall();
+  if (g.direct && g.hostConn) g.safeSend(g.hostConn, { t: 'bye' });
+  await sleep(150);   // Abmeldung noch rausschicken
+  g.close(); App.groups.delete(g.mk); save();
   activate(App.groups.values().next().value || null);
 };
 $('#btnMenu').onclick = () => document.body.classList.add('drawer');
@@ -1321,7 +1433,7 @@ async function joinCall(g, video) {
   }
   Call.joining = false;
   if (g.closed || !g.online()) { for (const t of stream.getTracks()) t.stop(); renderCall(); return; }
-  Call.g = g; Call.sid = rid(); Call.local = stream;
+  Call.g = g; Call.sid = rid(); Call.local = stream; g.view = 'call';
   if (!stream.getTracks().length) toast('Kein Mikrofon und keine Kamera gefunden. Du kannst nur zuhören und zusehen.');
   else if (video && !camOn()) toast('Keine Kamera verfügbar. Du bist nur mit Ton dabei.');
   Call.beat = setInterval(() => { if (Call.g && Call.g.online()) signal(Call.g, 'here'); }, 4000);
@@ -1338,7 +1450,7 @@ function leaveCall() {
   for (const uid of [...Call.links.keys()]) dropLink(uid);
   if (Call.local) for (const t of Call.local.getTracks()) t.stop();
   Call.g = null; Call.local = null;
-  $('#tiles').textContent = ''; $('#callPanel').classList.remove('full');
+  $('#tiles').textContent = ''; $('#callView').classList.remove('full');
   renderCall(); renderGroups();
   return sent;
 }
@@ -1405,6 +1517,7 @@ function dropLink(uid, keepTile) {
 /* --- Eingehende Anruf-Nachrichten --- */
 function onCall(g, o) {
   if (typeof o.uid !== 'string' || typeof o.sid !== 'string' || o.uid === g.uid || g.goneCalls.has(o.sid)) return;
+  if (o.a === 'decline') { if (g.direct && inCall(g)) { toast(g.name + ' hat den Anruf abgelehnt.'); leaveCall(); } return; }
   if (o.a === 'leave') { g.goneCalls.add(o.sid); removeCaller(g, o.uid); return; }
   let p = g.callers.get(o.uid);
   const fresh = !p || p.sid !== o.sid;
@@ -1413,7 +1526,7 @@ function onCall(g, o) {
     const first = !g.callers.size && !inCall(g);
     p = { sid: o.sid, fails: 0 }; g.callers.set(o.uid, p);
     p.name = cleanName(o.name);
-    if (first) { g.showSys('📞 ' + p.name + ' hat einen Anruf gestartet.'); toast(p.name + ' ruft in „' + g.name + '“ an.'); }
+    if (first) { g.showSys('📞 ' + p.name + ' hat einen Anruf gestartet.'); toast(g.direct ? p.name + ' ruft an.' : p.name + ' ruft in „' + g.name + '“ an.'); }
   }
   p.name = cleanName(o.name); p.mic = !!o.mic; p.cam = !!o.cam; p.seen = Date.now();
 
@@ -1486,27 +1599,61 @@ function addTile(uid, name, me) {
   if (tileOf(uid)) return;
   const t = el('div', 'tile' + (me ? ' self' : '')); t.dataset.uid = uid;
   const v = el('video'); v.autoplay = true; v.playsInline = true; v.muted = me;
-  const av = el('span', 'tav', (name.trim()[0] || '?').toUpperCase());
-  const label = el('span', 'tname'), state = el('span', 'tstate');
-  t.append(v, av, label, state); $('#tiles').append(t);
+  const face = el('div', 'tface'); face.append(el('span', 'tav', (name.trim()[0] || '?').toUpperCase()), el('span', 'tstate'));
+  const label = el('span', 'tname'); label.innerHTML = '<span></span>' + $('#icoMicOff').innerHTML;
+  t.append(v, face, label); $('#tiles').append(t);
 }
 function playVideo(v) {
   const p = v.play();
   if (p) p.catch(e => { if (e && e.name === 'NotAllowedError') $('#btnSound').hidden = false; });
 }
+const names = g => [...g.callers.values()].map(p => p.name).join(', ');
+const ringing = g => !inCall(g) && [...g.callers.values()].some(p => p.sid !== g.dismissed);
+
 function renderCall() {
   const a = App.active, mine = Call.g;
-  /* Knöpfe in der Kopfzeile und Hinweisleiste */
-  $('#btnCallAudio').hidden = $('#btnCallVideo').hidden = !a || inCall(a);
-  $('#btnCallAudio').disabled = $('#btnCallVideo').disabled = !a || !a.online() || Call.joining;
-  const ring = a && !inCall(a) && a.callers.size > 0;
-  $('#callBar').hidden = !ring;
-  if (ring) $('#callWho').textContent = [...a.callers.values()].map(p => p.name).join(', ');
-  $('#callPanel').hidden = !mine;
+  const view = a ? a.view || 'chat' : 'chat';
+  /* Modus-Umschalter */
+  $('#modeTabs').hidden = !a;
+  $('#tabChat').setAttribute('aria-selected', String(view === 'chat'));
+  $('#tabCall').setAttribute('aria-selected', String(view === 'call'));
+  $('#tabLive').hidden = !a || !(a.callers.size || inCall(a));
+  $('#msgsWrap').hidden = !!a && view === 'call';
+  $('#composer').hidden = !a || view === 'call';
+  $('#callView').hidden = !a || view !== 'call';
+
+  /* Hinweisleiste im Chat-Modus */
+  let bar = null;
+  if (a && view === 'chat') {
+    if (inCall(a)) bar = ['Du bist im Anruf', 'Ton läuft weiter', 'back'];
+    else if (ringing(a)) bar = [a.direct ? a.name + ' ruft an' : 'Anruf läuft', a.direct ? 'Eingehender Anruf' : names(a), 'ring'];
+    else if (mine) bar = ['Anruf läuft', mine.name, 'back'];
+  }
+  $('#callBar').hidden = !bar;
+  if (bar) {
+    $('#barTitle').textContent = bar[0]; $('#barSub').textContent = bar[1];
+    $('#joinAudio').hidden = $('#joinVideo').hidden = bar[2] !== 'ring';
+    $('#barDecline').hidden = !(bar[2] === 'ring' && a.direct);
+    $('#barBack').hidden = $('#barHang').hidden = bar[2] !== 'back';
+  }
+
+  /* Anruf-Ansicht */
+  const here = !!a && inCall(a);
+  $('#callStart').hidden = here;
+  $('#callLive').hidden = !here;
+  if (a && !here) {
+    const ring = ringing(a);
+    $('#startAv').textContent = a.name.trim()[0].toUpperCase();
+    $('#startAv').classList.toggle('ring', ring);
+    $('#startTitle').textContent = ring ? (a.direct ? a.name + ' ruft an' : 'Anruf läuft') : a.direct ? a.name : 'Video & Audio';
+    $('#startText').textContent = !a.online() ? 'Gerade nicht verbunden.' : a.callers.size ? 'Im Anruf: ' + names(a) : 'Wie möchtest du anrufen?';
+    $('#startDecline').hidden = !(ring && a.direct);
+    $('#btnCallAudio').disabled = $('#btnCallVideo').disabled = !a.online() || Call.joining;
+  }
   if (!mine) { $('#btnSound').hidden = true; return; }
 
   const n = mine.callers.size + 1;
-  $('#callTitle').textContent = 'Anruf in „' + mine.name + '“ · ' + (n === 1 ? 'warte auf andere …' : n + ' Personen');
+  $('#callTitle').textContent = n === 1 ? 'Warte auf ' + (mine.direct ? mine.name : 'andere') + ' …' : mine.direct ? 'Im Gespräch mit ' + mine.name : n + ' Personen im Anruf';
   const self = tileOf('me');
   if (self) {
     const v = self.querySelector('video');
@@ -1519,30 +1666,320 @@ function renderCall() {
     paintTile(tileOf(uid), p.name, ok && p.cam, p.mic, ok ? '' : p.fails ? 'Keine direkte Verbindung' : 'Verbinde …');
   }
   const k = $('#tiles').children.length;
+  $('#tiles').dataset.n = k;
   $('#tiles').style.setProperty('--cols', k <= 1 ? 1 : k <= 4 ? 2 : 3);
-  $('#btnMic').classList.toggle('off', !micOn()); $('#btnMic').setAttribute('aria-pressed', String(!micOn()));
-  $('#btnMic').title = micOn() ? 'Mikrofon stummschalten' : 'Mikrofon einschalten';
-  $('#btnCam').classList.toggle('off', !camOn()); $('#btnCam').setAttribute('aria-pressed', String(!camOn()));
-  $('#btnCam').title = camOn() ? 'Kamera ausschalten' : 'Kamera einschalten';
-  for (const id of ['#btnMic', '#btnCam']) $(id).setAttribute('aria-label', $(id).title);
+  for (const [id, on, a1, a2] of [['#btnMic', micOn(), 'Mikrofon stummschalten', 'Mikrofon einschalten'], ['#btnCam', camOn(), 'Kamera ausschalten', 'Kamera einschalten']]) {
+    const b = $(id); b.classList.toggle('off', !on); b.setAttribute('aria-pressed', String(!on)); b.title = on ? a1 : a2; b.setAttribute('aria-label', b.title);
+  }
 }
 function paintTile(t, name, video, mic, state) {
   t.classList.toggle('video', !!video); t.classList.toggle('muted', !mic);
-  t.querySelector('.tname').textContent = name;
+  t.querySelector('.tname span').textContent = name;
   t.querySelector('.tstate').textContent = state;
 }
+function setView(v) { const g = App.active; if (!g) return; closeMenu(); g.view = v; renderCall(); if (v === 'chat') g.el.scrollTop = g.el.scrollHeight; }
+function declineCall() {
+  const g = App.active; if (!g) return;
+  const p = g.callers.values().next().value; if (!p) return;
+  g.dismissed = p.sid; signal(g, 'decline'); g.view = 'chat'; renderCall();
+}
 
+$('#tabChat').onclick = () => setView('chat');
+$('#tabCall').onclick = () => setView('call');
 $('#btnCallAudio').onclick = () => joinCall(App.active, false);
 $('#btnCallVideo').onclick = () => joinCall(App.active, true);
-$('#joinAudio').onclick = () => joinCall(App.active, false);
-$('#joinVideo').onclick = () => joinCall(App.active, true);
+$('#joinAudio').onclick = () => { setView('call'); joinCall(App.active, false); };
+$('#joinVideo').onclick = () => { setView('call'); joinCall(App.active, true); };
+$('#barDecline').onclick = $('#startDecline').onclick = declineCall;
+$('#barBack').onclick = () => { const g = Call.g; if (g) { g.view = 'call'; activate(g); } };
+$('#barHang').onclick = () => leaveCall();
 $('#btnMic').onclick = () => toggleDevice('audio');
 $('#btnCam').onclick = () => toggleDevice('video');
 $('#btnHang').onclick = () => leaveCall();
-$('#btnFull').onclick = () => $('#callPanel').classList.toggle('full');
+$('#btnFull').onclick = () => $('#callView').classList.toggle('full');
 $('#btnSound').onclick = () => { $('#btnSound').hidden = true; for (const v of $('#tiles').querySelectorAll('video')) playVideo(v); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#callPanel').classList.remove('full'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#callView').classList.remove('full'); });
 window.addEventListener('pagehide', () => { leaveCall(); });
+
+/* ---------- Direkt verbinden: wer ist im selben Netz online? ----------
+   Alle Geräte mit derselben öffentlichen IP-Adresse treffen sich in einer Lobby. Dort werden nur
+   Name und Geräte-Kennung ausgetauscht. Anfragen, Chat, Dateien und Anrufe gehen direkt. */
+const Net = { on: false, searching: false, error: '', name: '', tag: rid(), peer: null, ready: null, lobbyId: '',
+  lobby: null, host: null, guests: new Set(), people: [], gen: 0, timer: null, beat: null, out: null, inc: null };
+
+/* Öffentliche IP über STUN ermitteln (IPv4 bevorzugt, bei IPv6 nur das Netz-Präfix) */
+function netAddress() {
+  return new Promise(res => {
+    const pc = new RTCPeerConnection(PEER_OPTS.config), found = [];
+    let done = false;
+    const finish = () => {
+      if (done) return; done = true; try { pc.close(); } catch {}
+      const v4 = found.filter(a => /^\d+\.\d+\.\d+\.\d+$/.test(a)).sort()[0];
+      const v6 = found.filter(a => a.includes(':')).map(a => a.split(':').slice(0, 4).join(':')).sort()[0];
+      res(v4 || v6 || '');
+    };
+    pc.onicecandidate = e => {
+      if (!e.candidate) { finish(); return; }
+      const p = e.candidate.candidate.split(' ');
+      if (p[7] === 'srflx') { found.push(p[4]); if (p[4].includes('.')) setTimeout(finish, 200); }
+    };
+    pc.createDataChannel('x');
+    pc.createOffer().then(o => pc.setLocalDescription(o)).catch(finish);
+    setTimeout(finish, 5000);
+  });
+}
+function ensurePeer() {
+  if (Net.peer && !Net.peer.destroyed) { if (Net.peer.disconnected) { try { Net.peer.reconnect(); } catch {} } return Net.ready; }
+  const p = new Peer(PEER_OPTS); Net.peer = p;
+  Net.ready = new Promise((res, rej) => {
+    p.on('open', res);
+    p.on('error', e => {
+      if (e.type === 'peer-unavailable') { endRequest('Diese Person ist nicht mehr erreichbar.'); return; }
+      rej(e);
+    });
+  });
+  p.on('connection', c => onRequestConn(c));
+  return Net.ready;
+}
+async function goVisible(name) {
+  if (!String(name).trim()) { toast('Bitte zuerst deinen Namen eingeben.'); return; }
+  if (!window.isSecureContext || !crypto.subtle || typeof Peer === 'undefined') { toast('Nicht verfügbar. Die Seite muss über https geöffnet sein und Internet haben.'); return; }
+  Net.name = App.lastUser = cleanName(name); save();
+  const gen = ++Net.gen;
+  Net.on = true; Net.searching = true; Net.error = ''; renderPeople();
+  try {
+    const ip = await netAddress();
+    if (gen !== Net.gen) return;
+    if (!ip) throw new Error('ip');
+    Net.lobbyId = 'lc2-lobby-' + (await sha256hex('lobby|' + location.host + location.pathname + '|' + ip)).slice(0, 32);
+    await ensurePeer();
+    if (gen === Net.gen) joinLobby(gen);
+  } catch (e) {
+    if (gen !== Net.gen) return;
+    stopLobby();
+    Net.error = e && e.message === 'ip' ? 'Dein Netz konnte nicht erkannt werden. Nutze stattdessen eine Gruppe.' : 'Verbindungsdienst nicht erreichbar. Bitte später erneut versuchen.';
+    renderPeople();
+  }
+}
+function closeLobby() {
+  clearTimeout(Net.timer); clearInterval(Net.beat);
+  const p = Net.lobby; Net.lobby = null; Net.host = null; Net.guests.clear();
+  try { p && p.destroy(); } catch {}
+}
+function stopLobby() { Net.gen++; Net.on = false; Net.searching = false; Net.people = []; closeLobby(); renderPeople(); }
+function retryLobby(gen) {
+  if (gen !== Net.gen) return;
+  closeLobby(); Net.searching = true; renderPeople();
+  Net.timer = setTimeout(() => joinLobby(gen), 600 + Math.random() * 2000);
+}
+const me = () => ({ id: Net.peer.id, tag: Net.tag, name: Net.name });
+function setPeople(list) {
+  Net.searching = false;
+  Net.people = list.filter(x => x && typeof x.id === 'string' && typeof x.tag === 'string' && x.tag !== Net.tag)
+    .slice(0, 100).map(x => ({ id: x.id, tag: x.tag, name: cleanName(x.name) }));
+  renderPeople();
+}
+function joinLobby(gen) {
+  if (gen !== Net.gen) return;
+  closeLobby();
+  const p = new Peer(Net.lobbyId, PEER_OPTS); Net.lobby = p;
+  const live = () => gen === Net.gen && Net.lobby === p;
+  p.on('open', () => { if (live()) hostLobby(p); });
+  p.on('error', e => {
+    if (!live()) return;
+    if (e.type === 'unavailable-id') { enterLobby(gen); return; }
+    retryLobby(gen);
+  });
+}
+function hostLobby(p) {
+  const push = () => {
+    const list = [me(), ...[...Net.guests].map(c => c._who)];
+    for (const c of Net.guests) { try { c.send({ t: 'list', list }); } catch {} }
+    setPeople(list);
+  };
+  p.on('connection', c => {
+    c.on('data', d => {
+      if (Net.lobby !== p || !d) return;
+      c._last = Date.now();
+      if (d.t === 'iam') { c._who = { id: String(d.id), tag: String(d.tag), name: cleanName(d.name) }; if (Net.guests.size < 100) Net.guests.add(c); push(); }
+      else if (d.t === 'ping') { try { c.send({ t: 'pong' }); } catch {} }
+    });
+    c.on('close', () => { if (Net.lobby === p && Net.guests.delete(c)) push(); });
+    c.on('error', () => {});
+  });
+  p.on('disconnected', () => { if (Net.lobby === p && !p.destroyed) { try { p.reconnect(); } catch {} } });
+  Net.beat = setInterval(() => { for (const c of [...Net.guests]) if (Date.now() - c._last > 25000) { Net.guests.delete(c); try { c.close(); } catch {} push(); } }, 8000);
+  push();
+}
+function enterLobby(gen) {
+  closeLobby();
+  const p = new Peer(PEER_OPTS); Net.lobby = p;
+  const live = () => gen === Net.gen && Net.lobby === p;
+  p.on('open', () => {
+    if (!live()) return;
+    const c = p.connect(Net.lobbyId, { reliable: true }); Net.host = c;
+    let last = Date.now();
+    c.on('open', () => { try { c.send(Object.assign({ t: 'iam' }, me())); } catch {} });
+    c.on('data', d => { if (!live() || !d) return; last = Date.now(); if (d.t === 'list' && Array.isArray(d.list)) setPeople(d.list); });
+    c.on('close', () => { if (live()) retryLobby(gen); });
+    c.on('error', () => { if (live()) retryLobby(gen); });
+    Net.beat = setInterval(() => { if (Date.now() - last > 22000) retryLobby(gen); else { try { c.send({ t: 'ping' }); } catch {} } }, 7000);
+  });
+  p.on('error', () => { if (live()) retryLobby(gen); });
+}
+
+/* --- Anfragen --- */
+const MODE_TEXT = { chat: 'mit dir chatten', audio: 'dich anrufen', video: 'einen Videoanruf mit dir starten' };
+const directFor = tag => App.groups.get('direct:' + tag);
+function openPerson(person) {
+  document.body.classList.remove('drawer');
+  const d = directFor(person.tag);
+  if (d && d.online()) { activate(d); return; }
+  Net.pick = person;
+  $('#pAv').textContent = person.name[0].toUpperCase(); $('#pName').textContent = person.name;
+  $('#dlgPerson').showModal();
+}
+function sendRequest(person, mode) {
+  const old = directFor(person.tag);
+  if (old && old.online()) { startMode(old, mode); return; }
+  if (!Net.on || !Net.peer) { toast('Du musst dafür sichtbar sein.'); return; }
+  const secret = crypto.getRandomValues(new Uint8Array(32));
+  const c = Net.peer.connect(person.id, { reliable: true });
+  const out = Net.out = { c, person, mode, timer: setTimeout(() => endRequest(person.name + ' antwortet nicht.'), 45000) };
+  $('#waitName').textContent = 'Warte auf ' + person.name + ' …';
+  $('#dlgWait').showModal();
+  c.on('open', () => { if (Net.out === out) c.send({ t: 'req', name: Net.name, tag: Net.tag, mode, secret: hex(secret) }); });
+  c.on('data', d => {
+    if (Net.out !== out || !d) return;
+    if (d.t === 'ok') { clearTimeout(out.timer); Net.out = null; $('#dlgWait').close(); openDirect(c, person.tag, person.name, hex(secret), mode); }
+    else if (d.t === 'no') endRequest(d.busy ? person.name + ' ist gerade beschäftigt.' : person.name + ' hat abgelehnt.');
+  });
+  c.on('close', () => { if (Net.out === out) endRequest(person.name + ' ist nicht mehr erreichbar.'); });
+}
+function endRequest(msg) {
+  const out = Net.out; if (!out) return;
+  Net.out = null; clearTimeout(out.timer); try { out.c.close(); } catch {}
+  if ($('#dlgWait').open) $('#dlgWait').close();
+  if (msg) toast(msg);
+}
+function onRequestConn(c) {
+  c.on('error', () => {});
+  const first = d => {
+    if (c._used) return;
+    if (!d || d.t !== 'req' || typeof d.tag !== 'string' || !/^[0-9a-f]{64}$/.test(d.secret) || !MODE_TEXT[d.mode]) return;
+    c._used = true;
+    if (!Net.on || Net.inc || Net.out) { try { c.send({ t: 'no', busy: true }); } catch {} setTimeout(() => c.close(), 500); return; }
+    const inc = Net.inc = { c, tag: d.tag.slice(0, 32), name: cleanName(d.name), mode: d.mode, secret: d.secret, timer: setTimeout(() => answerRequest(false), 45000) };
+    $('#rAv').textContent = inc.name[0].toUpperCase(); $('#rName').textContent = inc.name;
+    $('#rText').textContent = 'möchte ' + MODE_TEXT[inc.mode] + '.';
+    $('#dlgReq').showModal();
+  };
+  c.on('data', first);
+  c.on('close', () => { if (Net.inc && Net.inc.c === c) { toast(Net.inc.name + ' hat die Anfrage zurückgezogen.'); answerRequest(false); } });
+}
+function answerRequest(yes) {
+  const inc = Net.inc; if (!inc) return;
+  Net.inc = null; clearTimeout(inc.timer);
+  if ($('#dlgReq').open) $('#dlgReq').close();
+  try { inc.c.send({ t: yes ? 'ok' : 'no' }); } catch {}
+  if (yes) openDirect(inc.c, inc.tag, inc.name, inc.secret, inc.mode);
+  else setTimeout(() => { try { inc.c.close(); } catch {} }, 500);
+}
+
+/* --- Direktchat: wie eine Gruppe, aber mit genau einer direkten Verbindung --- */
+class Direct extends Group {
+  constructor(tag, name) {
+    super(Net.name, name, '');
+    this.direct = true; this.tag = tag; this.mk = 'direct:' + tag; this.role = 'guest';
+  }
+  async attach(c, secret) {
+    this.teardown();
+    const raw = Uint8Array.from(secret.match(/../g), x => parseInt(x, 16));
+    /* Pakete, die während des Schlüsselimports ankommen, warten in der Warteschlange */
+    const key = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
+    this.q = this.q.then(async () => { this.key = await key; });
+    this.hostConn = c; let last = Date.now();
+    c.on('data', d => {
+      if (this.hostConn !== c || !d) return;
+      last = Date.now();
+      if (d.t === 'e' || d.t === 'f') this.enqueue(d);
+      else if (d.t === 'bye') this.ended();
+    });
+    c.on('close', () => { if (this.hostConn === c) this.ended(); });
+    this.pingTimer = setInterval(() => { if (Date.now() - last > 30000) this.ended(); else this.safeSend(c, { t: 'ping' }); }, 8000);
+    this.key = await key;
+    this.setStatus('online');
+    this.showSys('Direkt verbunden mit ' + this.name + '.');
+  }
+  ended() {
+    if (this.closed || !this.hostConn) return;
+    if (inCall(this)) leaveCall();
+    this.callers.clear(); this.teardown(); this.setStatus('error');
+    this.showSys(this.name + ' ist nicht mehr verbunden.');
+  }
+  start() {}
+  statusText() { return this.online() ? 'Direktchat · verbunden' : this.status === 'error' ? 'Direktchat · getrennt' : 'Verbinde …'; }
+}
+async function openDirect(c, tag, name, secret, mode) {
+  let g = directFor(tag);
+  if (!g) { g = new Direct(tag, name); App.groups.set(g.mk, g); }
+  g.view = mode === 'chat' ? 'chat' : 'call';
+  activate(g);
+  await g.attach(c, secret);
+  if (mode !== 'chat') joinCall(g, mode === 'video');
+}
+function startMode(g, mode) {
+  g.view = mode === 'chat' ? 'chat' : 'call';
+  activate(g);
+  if (mode !== 'chat') joinCall(g, mode === 'video');
+}
+
+/* --- Liste der Personen (Seitenleiste und Startseite) --- */
+const MODE_ICON = { chat: '#icoChat', audio: '#icoPhone', video: '#icoCam' };
+const MODE_LABEL = { chat: 'Chat', audio: 'Sprachanruf', video: 'Videoanruf' };
+function renderPeople() {
+  for (const box of document.querySelectorAll('.nearby')) {
+    const big = box.classList.contains('big');
+    const state = box.querySelector('.nstate'), form = box.querySelector('form'), list = box.querySelector('.plist');
+    form.hidden = Net.on;
+    state.hidden = !Net.on && !Net.error;
+    state.textContent = '';
+    if (Net.on) {
+      state.append(el('span', 'dot online'), el('span', 'grow', 'Sichtbar als ' + Net.name));
+      const off = el('button', 'linkbtn', 'Ausblenden'); off.type = 'button'; off.onclick = stopLobby; state.append(off);
+    } else if (Net.error) state.append(el('span', 'grow', Net.error));
+    list.textContent = '';
+    if (!Net.on) continue;
+    for (const p of Net.people) {
+      const row = el('div', 'person');
+      const who = el('button', 'pwho'); who.type = 'button'; who.onclick = () => openPerson(p);
+      const av = el('span', 'av', p.name[0].toUpperCase()); av.append(el('span', 'dot online'));
+      who.append(av, el('span', 'gname', p.name));
+      row.append(who);
+      if (big) for (const m of ['chat', 'audio', 'video']) {
+        const b = el('button', 'icon-btn'); b.type = 'button'; b.title = MODE_LABEL[m] + ' anfragen'; b.setAttribute('aria-label', b.title + ': ' + p.name);
+        b.innerHTML = $(MODE_ICON[m]).innerHTML; b.onclick = () => sendRequest(p, m); row.append(b);
+      }
+      list.append(row);
+    }
+    if (!Net.people.length) list.append(el('div', 'pempty', Net.searching ? 'Suche läuft …' : 'Noch niemand sonst da. Die anderen müssen im selben Netz ebenfalls sichtbar sein.'));
+  }
+}
+for (const box of document.querySelectorAll('.nearby')) {
+  box.querySelector('form').onsubmit = e => { e.preventDefault(); goVisible(box.querySelector('input').value); };
+}
+for (const m of ['chat', 'audio', 'video']) $('#p_' + m).onclick = () => { $('#dlgPerson').close(); sendRequest(Net.pick, m); };
+$('#pCancel').onclick = () => $('#dlgPerson').close();
+$('#waitCancel').onclick = () => endRequest();
+$('#dlgWait').addEventListener('close', () => { if (Net.out) endRequest(); });
+$('#rYes').onclick = () => answerRequest(true);
+$('#rNo').onclick = () => answerRequest(false);
+$('#dlgReq').addEventListener('close', () => { if (Net.inc && !$('#dlgReq').open) answerRequest(false); });
+$('#brand').onclick = () => activate(null);
+window.addEventListener('pagehide', () => {
+  for (const g of App.groups.values()) if (g.direct && g.hostConn) g.safeSend(g.hostConn, { t: 'bye' });
+  if (Net.on) stopLobby();
+});
 
 /* ---------- Start ---------- */
 (function init() {
@@ -1560,7 +1997,7 @@ window.addEventListener('pagehide', () => { leaveCall(); });
   applyAccent(); syncColorUi();
   if (!(s && s.lastUser)) App.lastUser = '';
   save();
-  renderGroups(); activate(null);
+  renderGroups(); activate(null); renderPeople();
   checkJoinLink();
 })();
 })();
